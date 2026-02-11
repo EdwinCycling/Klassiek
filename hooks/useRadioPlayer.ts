@@ -40,26 +40,45 @@ export const useRadioPlayer = (): UseRadioPlayerReturn => {
       });
       audioRef.current.addEventListener('pause', () => setIsPlaying(false));
       audioRef.current.addEventListener('error', (e) => {
-        // Only report error if we were actually trying to play
-        if (audioRef.current?.src) {
+        const target = e.target as HTMLAudioElement;
+        const currentSrc = target.src;
+
+        // Only report error if we were actually trying to play a real station
+        // and not just resetting the player (which sets src to empty or the base URL)
+        if (currentSrc && currentSrc !== window.location.href && currentSrc !== window.location.href + '/') {
             setIsLoading(false);
             setIsPlaying(false);
-            console.error("Audio Error Event:", e);
             
-            const target = e.target as HTMLAudioElement;
             const errorCode = target.error ? target.error.code : 0;
-            let message = "Kan station niet afspelen. Controleer uw verbinding.";
+            const errorMessage = target.error ? target.error.message : "Onbekende fout";
+
+            console.error("Audio Error Detail:", {
+                code: errorCode,
+                message: errorMessage,
+                src: currentSrc,
+                event: e
+            });
+            
+            let displayMessage = "Kan station niet afspelen. Controleer uw verbinding.";
             
             // 4 = MEDIA_ERR_SRC_NOT_SUPPORTED
             if (errorCode === 4) {
-                 message = "Station onbereikbaar of formaat niet ondersteund.";
+                 if (currentSrc.startsWith('http://')) {
+                     displayMessage = "Onbeveiligde verbinding (HTTP) geblokkeerd door browser.";
+                 } else {
+                     displayMessage = "Station onbereikbaar of formaat niet ondersteund.";
+                 }
             } 
             // 2 = MEDIA_ERR_NETWORK
             else if (errorCode === 2) {
-                 message = "Netwerkfout bij het laden van de stream.";
+                 displayMessage = "Netwerkfout bij het laden van de stream.";
+            }
+            // 3 = MEDIA_ERR_DECODE
+            else if (errorCode === 3) {
+                 displayMessage = "Fout bij het decoderen van de audio.";
             }
 
-            setError(message);
+            setError(displayMessage);
         }
       });
     }

@@ -35,7 +35,7 @@ export const STATIONS: Station[] = [
     id: 'it-1',
     name: 'Venice Classic Radio',
     country: 'Italië',
-    url: 'http://stream.veniceclassicradio.eu:8000/vcr1',
+    url: 'https://stream.veniceclassicradio.eu:8001/vcr1',
     image: 'https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=800&auto=format&fit=crop'
   },
   {
@@ -81,7 +81,7 @@ export const STATIONS: Station[] = [
     id: 'us-1',
     name: 'KUSC Classical (LA)',
     country: 'Verenigde Staten',
-    url: 'http://128.mp3.kusc.live',
+    url: 'https://kusc-ice.streamguys1.com/kusc-128.mp3',
     image: 'https://images.unsplash.com/photo-1534190239940-9ba8944ea261?w=800&auto=format&fit=crop' // Los Angeles
   },
   {

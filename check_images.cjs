@@ -15,9 +15,9 @@ async function checkUrl(url) {
     }
 }
 
-async function checkImages() {
-    const stationsPath = path.join(__dirname, 'config', 'stations.ts');
-    const content = fs.readFileSync(stationsPath, 'utf8');
+async function checkImages(file) {
+    const filePath = path.join(__dirname, 'config', file);
+    const content = fs.readFileSync(filePath, 'utf8');
     
     // Find all image URLs
     const imageRegex = /image:\s*'([^']*)'/g;
@@ -27,11 +27,16 @@ async function checkImages() {
         images.push(match[1]);
     }
 
-    console.log(`Checking ${images.length} images...`);
+    console.log(`Checking ${images.length} images in ${file}...`);
     for (const url of images) {
         const ok = await checkUrl(url);
         console.log(`${ok ? 'OK' : 'FAILED'}: ${url}`);
     }
 }
 
-checkImages();
+async function run() {
+    await checkImages('stations.ts');
+    await checkImages('playlists.ts');
+}
+
+run();

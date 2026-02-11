@@ -12,14 +12,14 @@ export const PLAYLISTS: Playlist[] = [
     name: 'Classical Essentials',
     description: 'De absolute meesterwerken uit de klassieke muziekgeschiedenis.',
     spotifyEmbedId: 'playlist/37i9dQZF1DWWEJlAGA9gs0',
-    image: 'https://images.unsplash.com/photo-1507838153414-b4b713384ebd?w=800&auto=format&fit=crop'
+    image: 'https://images.pexels.com/photos/164821/pexels-photo-164821.jpeg?auto=compress&cs=tinysrgb&w=800'
   },
   {
     id: 'sp-2',
     name: 'Dark Academia Classical',
     description: 'Melancholische en diepzinnige werken voor focus en studie.',
     spotifyEmbedId: 'playlist/37i9dQZF1DX17GkScaAek7',
-    image: 'https://images.unsplash.com/photo-1519076685719-28b17ce2417e?w=800&auto=format&fit=crop'
+    image: 'https://images.pexels.com/photos/2096622/pexels-photo-2096622.jpeg?auto=compress&cs=tinysrgb&w=800'
   },
   {
     id: 'sp-3',
@@ -33,7 +33,7 @@ export const PLAYLISTS: Playlist[] = [
     name: 'Calm Classical',
     description: 'Ontspannende piano- en orkestwerken om tot rust te komen.',
     spotifyEmbedId: 'playlist/37i9dQZF1DWVFeEut75IAL',
-    image: 'https://images.unsplash.com/photo-1445985543470-4102966f1f27?w=800&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800&auto=format&fit=crop'
   },
   // Nieuwe toevoegingen
   {
@@ -48,7 +48,7 @@ export const PLAYLISTS: Playlist[] = [
     name: 'Peaceful Piano',
     description: 'De ultieme collectie voor rust en kalmte, gecureerd door Spotify.',
     spotifyEmbedId: 'playlist/37i9dQZF1DX4sWSpwq3LiO',
-    image: 'https://images.unsplash.com/photo-1596300919358-69cb989cecd6?w=800&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1552422535-c45813c61732?w=800&auto=format&fit=crop'
   },
   {
     id: 'sp-7',
@@ -69,6 +69,6 @@ export const PLAYLISTS: Playlist[] = [
     name: 'Achtergrond Piano',
     description: 'Subtiele sfeermuziek voor tijdens het lezen of werken.',
     spotifyEmbedId: 'playlist/5HHZRoZQ1Kjhvfn2QITLKx',
-    image: 'https://images.unsplash.com/photo-1621648483561-125028059c38?w=800&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&auto=format&fit=crop'
   }
 ];
